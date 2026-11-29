@@ -133,6 +133,32 @@
 
   .note { font-size: 11px; color: var(--muted); margin-top: 20px; line-height: 1.6; }
 
+  /* Composite index table */
+  .section-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--muted); margin: 36px 0 12px;
+  }
+  .ci-table { width: 100%; border-collapse: collapse; }
+  .ci-table thead tr { border-bottom: 2px solid var(--grid); }
+  .ci-table th {
+    font-size: 11px; color: var(--muted); font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    text-align: right; padding: 0 10px 10px; white-space: nowrap;
+  }
+  .ci-table th.th-name { text-align: left; padding-left: 0; }
+  .ci-table td {
+    text-align: right; padding: 10px 10px;
+    font-variant-numeric: tabular-nums; font-size: 13px;
+    border-bottom: 1px solid var(--grid);
+  }
+  .ci-table td.td-rank { text-align: center; width: 28px; padding-right: 4px; font-size: 11px; color: var(--rank); }
+  .ci-table td.td-name { text-align: left; padding-left: 0; font-weight: 600; font-size: 14px; }
+  .ci-table td.td-score { font-weight: 700; }
+  .ci-table tr.fanni-row td.td-name { color: var(--fanni); }
+  .ci-explain {
+    font-size: 11px; color: var(--muted); margin-top: 10px; line-height: 1.6;
+  }
+
 </style>
 </head>
 <body>
@@ -920,6 +946,87 @@
   </div>
 
   <div class="note">Kattints egy játékosra a szezononkénti bontáshoz. Fanni neve narancssárga. Lepattanó és egyéb statisztikák csak teljes eseménynaplóval rendelkező meccsekből számolva. PIR = statastic.io-ból vagy eseménynaplóból számítva.</div>
+
+  <div class="section-label">Összetett rangsor</div>
+  <div class="lb-wrap">
+    <table class="ci-table">
+      <thead><tr>
+        <th style="width:28px"></th>
+        <th class="th-name">Játékos</th>
+        <th>Index</th>
+        <th style="text-align:left;padding-left:16px">Kategória-rangok</th>
+      </tr></thead>
+      <tbody>
+<tr class="fanni-row">
+      <td class="td-rank">1</td>
+      <td class="td-name">Fanni</td>
+      <td class="td-score">13</td>
+      <td style="font-size:11px;color:var(--muted);text-align:left;padding-left:16px"><span style='color:var(--muted);font-size:10px'>PPG</span>&thinsp;2  <span style='color:var(--muted);font-size:10px'>RPG</span>&thinsp;1  <span style='color:var(--muted);font-size:10px'>APG</span>&thinsp;2  <span style='color:var(--muted);font-size:10px'>STL</span>&thinsp;2  <span style='color:var(--muted);font-size:10px'>TO↑</span>&thinsp;5  <span style='color:var(--muted);font-size:10px'>FG%</span>&thinsp;1</td>
+    </tr><tr class="">
+      <td class="td-rank">2</td>
+      <td class="td-name">Panna</td>
+      <td class="td-score">24</td>
+      <td style="font-size:11px;color:var(--muted);text-align:left;padding-left:16px"><span style='color:var(--muted);font-size:10px'>PPG</span>&thinsp;1  <span style='color:var(--muted);font-size:10px'>RPG</span>&thinsp;2  <span style='color:var(--muted);font-size:10px'>APG</span>&thinsp;1  <span style='color:var(--muted);font-size:10px'>STL</span>&thinsp;4  <span style='color:var(--muted);font-size:10px'>TO↑</span>&thinsp;11  <span style='color:var(--muted);font-size:10px'>FG%</span>&thinsp;5</td>
+    </tr><tr class="">
+      <td class="td-rank">3</td>
+      <td class="td-name">Sára</td>
+      <td class="td-score">28</td>
+      <td style="font-size:11px;color:var(--muted);text-align:left;padding-left:16px"><span style='color:var(--muted);font-size:10px'>PPG</span>&thinsp;3  <span style='color:var(--muted);font-size:10px'>RPG</span>&thinsp;3  <span style='color:var(--muted);font-size:10px'>APG</span>&thinsp;7  <span style='color:var(--muted);font-size:10px'>STL</span>&thinsp;1  <span style='color:var(--muted);font-size:10px'>TO↑</span>&thinsp;7  <span style='color:var(--muted);font-size:10px'>FG%</span>&thinsp;7</td>
+    </tr><tr class="">
+      <td class="td-rank">4</td>
+      <td class="td-name">R. Míra</td>
+      <td class="td-score">35</td>
+      <td style="font-size:11px;color:var(--muted);text-align:left;padding-left:16px"><span style='color:var(--muted);font-size:10px'>PPG</span>&thinsp;4  <span style='color:var(--muted);font-size:10px'>RPG</span>&thinsp;6  <span style='color:var(--muted);font-size:10px'>APG</span>&thinsp;4  <span style='color:var(--muted);font-size:10px'>STL</span>&thinsp;6  <span style='color:var(--muted);font-size:10px'>TO↑</span>&thinsp;12  <span style='color:var(--muted);font-size:10px'>FG%</span>&thinsp;3</td>
+    </tr><tr class="">
+      <td class="td-rank">5</td>
+      <td class="td-name">Zsani</td>
+      <td class="td-score">40</td>
+      <td style="font-size:11px;color:var(--muted);text-align:left;padding-left:16px"><span style='color:var(--muted);font-size:10px'>PPG</span>&thinsp;5  <span style='color:var(--muted);font-size:10px'>RPG</span>&thinsp;5  <span style='color:var(--muted);font-size:10px'>APG</span>&thinsp;5  <span style='color:var(--muted);font-size:10px'>STL</span>&thinsp;7  <span style='color:var(--muted);font-size:10px'>TO↑</span>&thinsp;10  <span style='color:var(--muted);font-size:10px'>FG%</span>&thinsp;8</td>
+    </tr><tr class="">
+      <td class="td-rank">6</td>
+      <td class="td-name">Kitti</td>
+      <td class="td-score">40</td>
+      <td style="font-size:11px;color:var(--muted);text-align:left;padding-left:16px"><span style='color:var(--muted);font-size:10px'>PPG</span>&thinsp;7  <span style='color:var(--muted);font-size:10px'>RPG</span>&thinsp;8  <span style='color:var(--muted);font-size:10px'>APG</span>&thinsp;10  <span style='color:var(--muted);font-size:10px'>STL</span>&thinsp;10  <span style='color:var(--muted);font-size:10px'>TO↑</span>&thinsp;3  <span style='color:var(--muted);font-size:10px'>FG%</span>&thinsp;2</td>
+    </tr><tr class="">
+      <td class="td-rank">7</td>
+      <td class="td-name">Nóri</td>
+      <td class="td-score">43</td>
+      <td style="font-size:11px;color:var(--muted);text-align:left;padding-left:16px"><span style='color:var(--muted);font-size:10px'>PPG</span>&thinsp;6  <span style='color:var(--muted);font-size:10px'>RPG</span>&thinsp;12  <span style='color:var(--muted);font-size:10px'>APG</span>&thinsp;3  <span style='color:var(--muted);font-size:10px'>STL</span>&thinsp;3  <span style='color:var(--muted);font-size:10px'>TO↑</span>&thinsp;13  <span style='color:var(--muted);font-size:10px'>FG%</span>&thinsp;6</td>
+    </tr><tr class="">
+      <td class="td-rank">8</td>
+      <td class="td-name">Bogi</td>
+      <td class="td-score">43</td>
+      <td style="font-size:11px;color:var(--muted);text-align:left;padding-left:16px"><span style='color:var(--muted);font-size:10px'>PPG</span>&thinsp;9  <span style='color:var(--muted);font-size:10px'>RPG</span>&thinsp;4  <span style='color:var(--muted);font-size:10px'>APG</span>&thinsp;12  <span style='color:var(--muted);font-size:10px'>STL</span>&thinsp;13  <span style='color:var(--muted);font-size:10px'>TO↑</span>&thinsp;1  <span style='color:var(--muted);font-size:10px'>FG%</span>&thinsp;4</td>
+    </tr><tr class="">
+      <td class="td-rank">9</td>
+      <td class="td-name">D. Zselyke</td>
+      <td class="td-score">53</td>
+      <td style="font-size:11px;color:var(--muted);text-align:left;padding-left:16px"><span style='color:var(--muted);font-size:10px'>PPG</span>&thinsp;8  <span style='color:var(--muted);font-size:10px'>RPG</span>&thinsp;10  <span style='color:var(--muted);font-size:10px'>APG</span>&thinsp;6  <span style='color:var(--muted);font-size:10px'>STL</span>&thinsp;11  <span style='color:var(--muted);font-size:10px'>TO↑</span>&thinsp;9  <span style='color:var(--muted);font-size:10px'>FG%</span>&thinsp;9</td>
+    </tr><tr class="">
+      <td class="td-rank">10</td>
+      <td class="td-name">Kati</td>
+      <td class="td-score">54</td>
+      <td style="font-size:11px;color:var(--muted);text-align:left;padding-left:16px"><span style='color:var(--muted);font-size:10px'>PPG</span>&thinsp;12  <span style='color:var(--muted);font-size:10px'>RPG</span>&thinsp;9  <span style='color:var(--muted);font-size:10px'>APG</span>&thinsp;9  <span style='color:var(--muted);font-size:10px'>STL</span>&thinsp;9  <span style='color:var(--muted);font-size:10px'>TO↑</span>&thinsp;4  <span style='color:var(--muted);font-size:10px'>FG%</span>&thinsp;11</td>
+    </tr><tr class="">
+      <td class="td-rank">11</td>
+      <td class="td-name">Adri</td>
+      <td class="td-score">56</td>
+      <td style="font-size:11px;color:var(--muted);text-align:left;padding-left:16px"><span style='color:var(--muted);font-size:10px'>PPG</span>&thinsp;13  <span style='color:var(--muted);font-size:10px'>RPG</span>&thinsp;7  <span style='color:var(--muted);font-size:10px'>APG</span>&thinsp;13  <span style='color:var(--muted);font-size:10px'>STL</span>&thinsp;5  <span style='color:var(--muted);font-size:10px'>TO↑</span>&thinsp;6  <span style='color:var(--muted);font-size:10px'>FG%</span>&thinsp;12</td>
+    </tr><tr class="">
+      <td class="td-rank">12</td>
+      <td class="td-name">Alíz</td>
+      <td class="td-score">58</td>
+      <td style="font-size:11px;color:var(--muted);text-align:left;padding-left:16px"><span style='color:var(--muted);font-size:10px'>PPG</span>&thinsp;10  <span style='color:var(--muted);font-size:10px'>RPG</span>&thinsp;13  <span style='color:var(--muted);font-size:10px'>APG</span>&thinsp;11  <span style='color:var(--muted);font-size:10px'>STL</span>&thinsp;12  <span style='color:var(--muted);font-size:10px'>TO↑</span>&thinsp;2  <span style='color:var(--muted);font-size:10px'>FG%</span>&thinsp;10</td>
+    </tr><tr class="">
+      <td class="td-rank">13</td>
+      <td class="td-name">Nikol</td>
+      <td class="td-score">59</td>
+      <td style="font-size:11px;color:var(--muted);text-align:left;padding-left:16px"><span style='color:var(--muted);font-size:10px'>PPG</span>&thinsp;11  <span style='color:var(--muted);font-size:10px'>RPG</span>&thinsp;11  <span style='color:var(--muted);font-size:10px'>APG</span>&thinsp;8  <span style='color:var(--muted);font-size:10px'>STL</span>&thinsp;8  <span style='color:var(--muted);font-size:10px'>TO↑</span>&thinsp;8  <span style='color:var(--muted);font-size:10px'>FG%</span>&thinsp;13</td>
+    </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="ci-explain">Az összetett index az egyes kategóriákban elfoglalt helyezések összege (PPG, RPG, APG, STL, TO, FG%). Alacsonyabb = jobb. A TO-t fordítva számítjuk: kevesebb labdavesztés = jobb helyezés. A PIR-t szándékosan kihagytuk, mert az maga is összesített mutató. A kategóriánkénti szám az adott mutatóban elfoglalt helyezést jelöli (1 = legjobb).</div>
 
 </div>
 <script>
