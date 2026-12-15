@@ -182,7 +182,7 @@ function sum(arr) { return arr.reduce((a,b)=>a+b,0); }
 
   // KPIs
   const ppg = avg(GAMES.map(g=>g.pts));
-  const rpg = avg(GAMES.map(g=>g.reb));
+  const rpg = avg(GAMES.map(g=>g.reb).filter(v=>v!=null));  // skip games with no rebound data
   const apg = avg(GAMES.map(g=>g.ast));
   const totalFgm = sum(GAMES.map(g=>g.fgm));
   const totalFga = sum(GAMES.map(g=>g.fga));
@@ -300,7 +300,7 @@ function sum(arr) { return arr.reduce((a,b)=>a+b,0); }
       '<td class="'+(isWin?'gy':'ve')+'">'+(isWin?'GY':'V')+'</td>'+
       '<td>'+g.mins.toFixed(1)+'</td>'+
       '<td>'+g.pts+'</td>'+
-      '<td>'+g.reb+'</td>'+
+      '<td>'+(g.reb==null?'—':g.reb)+'</td>'+
       '<td>'+g.ast+'</td>'+
       '<td>'+fgPctRow+'</td>'+
       '<td>'+g.pir+'</td>'+
