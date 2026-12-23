@@ -66,6 +66,23 @@ footer{background:#0A1F5C;text-align:center;font-size:0.65rem;color:rgba(255,255
 .next-game .ng-meta{font-size:0.72rem;opacity:0.85;margin-top:2px}
 .next-game .ng-ha{font-size:0.7rem;font-weight:800;padding:3px 10px;border-radius:5px;background:#0A1F5C;color:#F5C400;white-space:nowrap}
 td.trend-up{color:#2e7d32;font-weight:700}
+.mx-big{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.mx-big div{font-size:.75rem;color:#666} .mx-big b{display:block;font-size:1.6rem;color:#0A1F5C;line-height:1.1}
+.tor{display:grid;grid-template-columns:150px 1fr 64px;gap:8px;align-items:center;font-size:.8rem;padding:3px 0}
+.tor .o{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .tor .o small{color:#8a92a3;margin-left:4px}
+.tor .b{height:12px;background:#eef1f6;border-radius:4px;position:relative;overflow:hidden;display:block}
+.tor .b span{position:absolute;left:0;top:0;bottom:0;background:#d64545;border-radius:4px}
+.tor .v{text-align:right;color:#555;font-variant-numeric:tabular-nums}
+.qx{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.qc{border:1px solid #e6e9f0;border-radius:10px;padding:10px 12px;text-align:center}
+.qc .l{font-size:.68rem;color:#888;text-transform:uppercase;letter-spacing:.05em}
+.qc .s{font-size:1.25rem;font-weight:800;color:#0A1F5C;margin:2px 0}
+.qc .d{font-size:.8rem;font-weight:700} .qc .d.p{color:#1f8a3b} .qc .d.n{color:#c62828}
+.qc .w{font-size:.72rem;color:#666;margin-top:4px}
+.qc .dots{display:flex;gap:3px;justify-content:center;margin-top:6px;flex-wrap:wrap}
+.qc .dots i{width:8px;height:8px;border-radius:50%;background:#e3e6ec} .qc .dots i.y{background:#2e9e4f}
+.qc.best{box-shadow:0 0 0 1px #F5C400 inset;background:#fffdf2}
+@media(max-width:520px){.qx{grid-template-columns:1fr 1fr}.tor{grid-template-columns:110px 1fr 56px}}
 .last-game.has-spot{border-radius:10px 10px 0 0;margin-bottom:0}
 .spot{background:#fff;border-radius:0 0 10px 10px;margin:0 0 12px;padding:12px 16px;box-shadow:0 2px 6px rgba(0,0,0,.08);font-size:.85rem}
 .spot .head{font-weight:700;color:#0A1F5C;font-size:.95rem;margin-bottom:8px}
@@ -284,6 +301,19 @@ tr.game-clickable:hover td{background:#f5f8ff !important}
     <div id="resultsList"></div>
   </div>
 
+  <div class="section" id="qxSection" style="display:none">
+    <h2 data-i18n="qx_title">Negyedenként a szezonban</h2>
+    <p class="section-hint" data-i18n="qx_hint">Az összes negyed összesített eredménye, és hogy hány meccsen nyertük meg azt a negyedet.</p>
+    <div class="qx" id="qxBox"></div>
+  </div>
+  <div class="section" id="toSection" style="display:none">
+    <h2 data-i18n="to_title">Mibe kerülnek az eladott labdák?</h2>
+    <p class="section-hint" data-i18n="to_hint">Ellenfél pontjai, amelyek egy eladott labdánk után 12 másodpercen belül születtek.</p>
+    <div class="mx-big" id="toBig"></div>
+    <div id="toList"></div>
+    <p class="footnote" id="toNote"></p>
+  </div>
+
   <div class="section">
     <h2 data-i18n="leaders_title">Kategóriavezetők</h2>
     <div class="ld" id="leadersRow"></div>
@@ -384,9 +414,10 @@ const SCHEDULE   = [{"date": "2026-11-08", "time": "12:00", "home": "DMTK", "awa
 const STANDINGS  = {"title": "Leány Kadett — Kiemelt Regionális, Kelet", "source_url": "https://mkosz.hu/utanpotlas/x2627/whunu16/10198", "table": [{"team": "BKG-Veresegyház", "gp": 10, "w": 10, "l": 0, "pf": 833, "pa": 505, "pts": 20}, {"team": "Mezőberényi KK", "gp": 10, "w": 7, "l": 3, "pf": 642, "pa": 637, "pts": 17}, {"team": "FSE Fóti Tigrisek/A", "gp": 10, "w": 5, "l": 5, "pf": 619, "pa": 547, "pts": 15}, {"team": "Dunaharaszti MTK", "gp": 10, "w": 4, "l": 6, "pf": 582, "pa": 624, "pts": 14}, {"team": "Kiss Lenke KS/B", "gp": 10, "w": 4, "l": 6, "pf": 606, "pa": 700, "pts": 14}, {"team": "KS Szeged U16", "gp": 10, "w": 0, "l": 10, "pf": 490, "pa": 759, "pts": 10}]};
 const LAST_GAME  = {"date": "12.15.", "opponent": "BKG VEH", "score": "58–72", "win": false};
 const SPOTLIGHT  = {"q": [[11, 19], [12, 20], [14, 23], [21, 10]], "head": ["fight", 4, 21, 10, 29, 14], "stars": {"pts": ["Fanni", 17], "reb": ["Fanni", 16], "stl": ["Fanni", 5]}, "ms": [["Enikő", "first"], ["Fanni", "tot", 150], ["Fanni", "dd", [["pts", 17], ["reb", 16]]], ["R. Míra", "dd", [["pts", 12], ["reb", 10]]]]};
+const SEASON_MX  = {"q": [[159, 181, 5, 11], [141, 167, 3, 11], [159, 194, 3, 11], [177, 192, 6, 11]], "to": [{"d": "09.12.", "o": "CEKK", "to": 25, "c": 13, "op": 50}, {"d": "09.12.", "o": "Szolnoki sportcentrum", "to": 39, "c": 27, "op": 99}, {"d": "10.06.", "o": "KS Szeged", "to": 35, "c": 10, "op": 39}, {"d": "10.20.", "o": "Kiss Lenke/B", "to": 41, "c": 26, "op": 70}, {"d": "11.08.", "o": "Mezőberényi KK", "to": 19, "c": 8, "op": 70}, {"d": "11.10.", "o": "Fót", "to": 41, "c": 15, "op": 65}, {"d": "11.14.", "o": "BKG V", "to": 44, "c": 41, "op": 90}, {"d": "11.22.", "o": "KS Szeged", "to": 40, "c": 20, "op": 57}, {"d": "12.05.", "o": "Fót", "to": 35, "c": 13, "op": 53}, {"d": "12.12.", "o": "Mezőberényi KK", "to": 28, "c": 16, "op": 69}, {"d": "12.15.", "o": "BKG VEH", "to": 43, "c": 32, "op": 72}], "skipped": ["Kiss Lenke KS/B (11.29.)"]};
 const LINEUP_CARDS = {"games":11,"skipped":1,"cards":[{"p":["Fanni","Nikol","R. Míra","Zselyke","Viki"],"sec":7268,"pf":190,"pa":159},{"p":["Fanni","Nikol","R. Míra","Zselyke","Nadin"],"sec":3440,"pf":65,"pa":89},{"p":["Fanni","Nikol","R. Míra","Zselyke","Eszti"],"sec":1230,"pf":38,"pa":36},{"p":["Fanni","Nikol","Zselyke","Viki","Eszti"],"sec":966,"pf":22,"pa":31},{"p":["Fanni","R. Míra","Zselyke","Viki","Eszti"],"sec":879,"pf":16,"pa":30},{"p":["Fanni","Nikol","R. Míra","Nadin","Sára"],"sec":720,"pf":21,"pa":22}],"players":["Fanni","Nikol","R. Míra","Zselyke","Viki","Nadin","Eszti","Sára","Kitti","Enikő","Emma","Karina","K. Nóri","Petra","Miri"],"jersey":{"Fanni":"23","Nikol":"19","R. Míra":"12","Viki":"2","Zselyke":"77","Nadin":"20","Eszti":"27","Sára":"4","Kitti":"40","Enikő":"30","Karina":"10","Emma":"21","K. Nóri":"91","Petra":"32","Miri":"28"}};
 const N_GAMES    = 12;
-const GENERATED  = "2026-12-23 15:39";
+const GENERATED  = "2026-12-23 16:48";
 const HAS_IMPACT = true;
 
 // ── i18n ─────────────────────────────────────────────────────────────────────
@@ -395,6 +426,14 @@ const T = {
     lang_toggle:   "EN",
     chart_title:   "Pontok meccsenként",
     results_hint:  "Koppints egy meccsre a részletekért",
+    qx_title: "Negyedenként a szezonban",
+    qx_hint: "Az összes negyed összesített eredménye, és hogy hány meccsen nyertük meg azt a negyedet.",
+    qx_q: (i) => `${i}. negyed`, qx_won: (w, n) => `${w} megnyert negyed ${n} meccsből`,
+    to_title: "Mibe kerülnek az eladott labdák?",
+    to_hint: "Ellenfél pontjai, amelyek egy eladott labdánk után 12 másodpercen belül születtek.",
+    to_per_game: "eladott labda meccsenként", to_cost_game: "ellenfél pont ezekből meccsenként", to_share: "az ellenfél összes pontjából",
+    to_note: "Piros rész = az ellenfél pontjai eladott labdánkból, a sáv teljes hossza = az ellenfél összes pontja.",
+    to_skipped: (g) => `Nincs benne: ${g}, mert ott nem rögzítették az ellenfél pontjait.`,
     res_reb: "lep.", res_ast: "gólp.", res_pts_only: "csak pontok",
     tot_lbl: "össz.",
     n_games: (n) => `${n} meccs`, form_lbl: "Utolsó 5 · legújabb elöl",
@@ -489,6 +528,14 @@ const T = {
     lang_toggle:   "HU",
     chart_title:   "Results",
     results_hint:  "Tap a game for details",
+    qx_title: "Season by quarter",
+    qx_hint: "Combined score of every quarter, and in how many games we won that quarter.",
+    qx_q: (i) => `Q${i}`, qx_won: (w, n) => `won in ${w} of ${n} games`,
+    to_title: "What do turnovers cost?",
+    to_hint: "Opponent points scored within 12 seconds of one of our turnovers.",
+    to_per_game: "turnovers per game", to_cost_game: "opponent points from them per game", to_share: "of all opponent points",
+    to_note: "Red part = opponent points off our turnovers, full bar = all opponent points.",
+    to_skipped: (g) => `Not included: ${g}, because opponent points weren't logged.`,
     res_reb: "reb", res_ast: "ast", res_pts_only: "points only",
     tot_lbl: "total",
     n_games: (n) => `${n} games`, form_lbl: "Last 5 · newest first",
@@ -636,6 +683,26 @@ function renderSpotlight() {
   if (!head && !qs && !stars && !badges) { el.innerHTML = ''; return; }
   lg.classList.add('has-spot');
   el.innerHTML = `<div class="spot">${head}${qs}<div class="stars">${stars}</div>${badges}</div>`;
+}
+
+function renderSeasonMx() {
+  const t = T[lang], M = SEASON_MX;
+  const qs = document.getElementById('qxSection'), ts = document.getElementById('toSection');
+  if (!M || !qs) return;
+  qs.style.display = ''; ts.style.display = '';
+  const best = M.q.map((q, i) => [q[0] - q[1], i]).sort((a, b) => b[0] - a[0])[0][1];
+  document.getElementById('qxBox').innerHTML = M.q.map((q, i) => {
+    const d = q[0] - q[1];
+    return `<div class="qc${i === best ? ' best' : ''}"><div class="l">${t.qx_q(i + 1)}</div><div class="s">${q[0]}–${q[1]}</div>`
+      + `<div class="d ${d >= 0 ? 'p' : 'n'}">${d > 0 ? '+' : ''}${d}</div><div class="w">${t.qx_won(q[2], q[3])}</div>`
+      + `<div class="dots">${Array.from({length: q[3]}, (_, k) => `<i class="${k < q[2] ? 'y' : ''}"></i>`).join('')}</div></div>`;
+  }).join('');
+  const G = M.to, n = G.length, to = G.reduce((a, g) => a + g.to, 0), c = G.reduce((a, g) => a + g.c, 0), op = G.reduce((a, g) => a + g.op, 0);
+  document.getElementById('toBig').innerHTML = `<div><b>${(to / n).toFixed(1)}</b>${t.to_per_game}</div><div><b>${(c / n).toFixed(1)}</b>${t.to_cost_game}</div><div><b>${op ? Math.round(c / op * 100) : 0}%</b>${t.to_share}</div>`;
+  const mx = Math.max(1, ...G.map(g => g.op));
+  document.getElementById('toList').innerHTML = G.slice().reverse().map(g =>
+    `<div class="tor"><span class="o">${g.o}<small>${g.d}</small></span><span class="b" style="width:${g.op / mx * 100}%"><span style="width:${g.op ? g.c / g.op * 100 : 0}%"></span></span><span class="v">${g.c} / ${g.op}</span></div>`).join('');
+  document.getElementById('toNote').textContent = t.to_note + (M.skipped.length ? ' ' + t.to_skipped(M.skipped.join(', ')) : '');
 }
 
 function renderResults() {
@@ -1198,6 +1265,7 @@ function renderAll() {
   document.getElementById('generated').textContent = T[lang].generated + ' ' + GENERATED;
   renderSpotlight();
   renderResults();
+  renderSeasonMx();
   renderFolds();
 }
 
